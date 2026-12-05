@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>HMS Sip &amp; Grill</title><meta name='robots' content='index'>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0a0a0b;--card:#141416;--red:#e11d2e;--iv:#f3ede4;--mut:#9a948b;--gold:#c9a96a;--ln:#26262a;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--iv);font:300 15px/1.6 Inter,system-ui,sans-serif}
+h1,h2,h3{font-family:'Cormorant Garamond',Georgia,serif;font-weight:500;margin:0}
+section{padding:84px 22px 40px;max-width:760px;margin:auto}
+.eyebrow{letter-spacing:.3em;font-size:11px;color:var(--gold);text-transform:uppercase}
+h2{font-size:38px;margin:6px 0 22px}
+button{font:inherit;color:inherit;cursor:pointer}
+.btn{background:var(--red);border:0;padding:14px 30px;border-radius:40px;letter-spacing:.12em;font-size:12px;text-transform:uppercase;font-weight:500}
+.ghost{background:none;border:1px solid var(--gold);color:var(--gold)}
+#burger{position:fixed;top:calc(14px + env(safe-area-inset-top,0px));left:16px;z-index:30;width:46px;height:46px;border-radius:50%;background:#000a;border:1px solid var(--ln);backdrop-filter:blur(10px)}
+#side{position:fixed;inset:0 auto 0 0;width:78%;max-width:300px;background:#0d0d0f;z-index:40;transform:translateX(-102%);transition:.4s;padding:90px 30px;border-right:1px solid var(--ln)}
+#side.o{transform:none}#side a{display:block;font:500 26px 'Cormorant Garamond',serif;color:var(--iv);text-decoration:none;padding:12px 0;border-bottom:1px solid var(--ln)}
+#side a:hover{color:var(--red)}
+#hero{min-height:100svh;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;overflow:hidden;padding:0 24px}
+#bg{position:absolute;inset:-60px;filter:blur(38px) saturate(1.2);background:radial-gradient(circle at 20% 30%,#e11d2e88 0 90px,transparent 91px),radial-gradient(circle at 78% 22%,#2b7bff66 0 110px,transparent 111px),radial-gradient(circle at 60% 70%,#ff9a3c66 0 80px,transparent 81px),radial-gradient(circle at 30% 80%,#b13cff55 0 100px,transparent 101px),linear-gradient(#18090b,#07070a)}
+#bg,#scene{z-index:0!important}#hero>#scene{position:absolute;inset:-20px;width:calc(100% + 40px);height:calc(100% + 40px);filter:blur(6px) saturate(1.15)}
+#hero:after{content:"";z-index:1;position:absolute;inset:0;background:linear-gradient(#0a0a0b99,#0a0a0b55 40%,var(--bg))}
+#hero>*{position:relative;z-index:2}
+#hero h1{font-size:clamp(40px,12vw,76px);letter-spacing:.06em;margin-top:22px;line-height:1.05}
+#hero p{color:var(--gold);letter-spacing:.22em;font-size:12px;text-transform:uppercase;margin:14px 0 0}
+#hero>a.cta{position:absolute;left:0;right:0;bottom:calc(36px + env(safe-area-inset-bottom,0px));text-align:center}
+.tabs{display:flex;gap:6px;overflow-x:auto;margin-bottom:10px;padding-bottom:4px}
+.tab{background:none;border:1px solid var(--ln);border-radius:30px;padding:8px 18px;color:var(--mut);white-space:nowrap}
+.tab.a{border-color:var(--red);color:var(--iv);background:#e11d2e22}
+.item{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:15px 0;border-bottom:1px solid var(--ln)}
+.item b{font-weight:400;font-size:16px;display:block}.item small{color:var(--mut)}
+.add{background:none;border:1px solid var(--ln);border-radius:20px;padding:7px 13px;font-size:12px;margin-left:6px;white-space:nowrap}
+.add:active{background:var(--red)}
+#cartbar{position:fixed;left:16px;right:16px;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:25;background:var(--red);border-radius:40px;padding:14px 22px;display:none;justify-content:space-between;border:0;font-weight:500}
+#sheet{position:fixed;inset:0;z-index:50;background:#000c;display:none;align-items:flex-end}
+#sheet>div{background:var(--card);width:100%;max-height:85svh;overflow:auto;border-radius:24px 24px 0 0;padding:26px 22px calc(26px + env(safe-area-inset-bottom,0px));max-width:760px;margin:auto}
+input{background:#0a0a0b;border:1px solid var(--ln);color:var(--iv);border-radius:12px;padding:12px;font:inherit;width:100%;margin:6px 0}
+.q{display:inline-flex;align-items:center;gap:10px}.q button{width:28px;height:28px;border-radius:50%;border:1px solid var(--ln);background:none}
+.cal{background:var(--card);border:1px solid var(--ln);border-radius:20px;padding:18px}
+.ch{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.ch button{width:40px;height:40px;border-radius:50%;border:1px solid var(--ln);background:none;font-size:18px}
+.g{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}
+.g i{font-style:normal;font-size:11px;color:var(--mut);padding:6px 0}
+.d{aspect-ratio:1;border-radius:50%;border:0;background:none;font-size:14px}
+.d:disabled{color:#444;cursor:default}.d.s{background:var(--red)}
+.slots{display:grid;gap:10px;margin-top:16px}
+.slot{padding:16px;border:1px solid var(--ln);border-radius:14px;background:none;text-align:left;display:flex;justify-content:space-between}
+.slot.s{border-color:var(--red);background:#e11d2e22}.slot:disabled{opacity:.35;text-decoration:line-through}
+.tp{display:flex;gap:8px;justify-content:center;position:relative;margin:16px 0}
+.tp:before{content:"";position:absolute;left:0;right:0;top:50%;height:40px;transform:translateY(-50%);border-block:1px solid var(--gold);pointer-events:none}
+.col{height:120px;width:70px;overflow-y:auto;scroll-snap-type:y mandatory;padding:40px 0;scrollbar-width:none;text-align:center}
+.col::-webkit-scrollbar{display:none}.col div{height:40px;line-height:40px;scroll-snap-align:center;font-size:20px;font-family:'Cormorant Garamond',serif}
+#gal{display:grid;grid-auto-flow:column;grid-template-rows:repeat(3,130px);grid-auto-columns:120px;gap:8px;overflow-x:auto;padding:0 22px 10px;scrollbar-width:none}
+#gal div{border-radius:14px;cursor:pointer;display:flex;align-items:flex-end;padding:10px;font:500 13px 'Cormorant Garamond',serif;letter-spacing:.08em}
+#lb{position:fixed;inset:0;z-index:60;background:#000;display:none}
+#lb .st{display:flex;height:100%;overflow-x:auto;scroll-snap-type:x mandatory}
+#lb .st div{flex:0 0 100%;scroll-snap-align:center;display:flex;align-items:flex-end;padding:30px;font:500 28px 'Cormorant Garamond',serif}
+#lb button{position:absolute;top:calc(16px + env(safe-area-inset-top,0px));right:16px;z-index:2;width:44px;height:44px;border-radius:50%;background:#0008;border:1px solid var(--ln)}
+.ct a{color:var(--iv);text-decoration:none;display:block;padding:18px 0;border-bottom:1px solid var(--ln);font-size:17px}.ct small{display:block;color:var(--gold);letter-spacing:.2em;text-transform:uppercase;font-size:10px}
+#toast{position:fixed;top:80px;left:50%;transform:translateX(-50%);background:var(--card);border:1px solid var(--gold);padding:12px 20px;border-radius:30px;z-index:90;display:none;font-size:13px;text-align:center}
+</style></head><body>
+<button id="burger" aria-label="Menu" onclick="side.classList.toggle('o')">☰</button>
+<nav id="side" onclick="side.classList.remove('o')"><a href="#order">Order</a><a href="#events">Events booking</a><a href="#pitch">Pitch booking</a><a href="#gallery">Gallery</a><a href="#contact">Contact us</a></nav>
+<div id="toast"></div>
+
+<header id="hero"><div id="bg"></div><svg id="scene" viewBox="0 0 400 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
+<svg width="130" height="130" viewBox="0 0 100 100"><circle cx="50" cy="50" r="48" fill="#111113"/><circle cx="50" cy="50" r="43" fill="none" stroke="#e11d2e" stroke-width="3.5"/><path d="M50 22 71 29v24c0 11-9 19-21 25-12-6-21-14-21-25V29z" fill="none" stroke="#e11d2e" stroke-width="3.5"/><text x="50" y="56" text-anchor="middle" font-family="Georgia" font-weight="700" font-size="21" fill="#e11d2e">HMS</text><path d="M18 62c8-2 12-8 12-18M82 62c-8-2-12-8-12-18" stroke="#e11d2e" stroke-width="2.5" fill="none"/></svg>
+<h1>HMS SIP &amp; GRILL</h1><p>Your ultimate chill &amp; play spot</p>
+<a class="cta" href="#order"><button class="btn">Order now</button></a></header>
+
+<section id="order"><div class="eyebrow">Menu</div><h2>Order</h2><div class="tabs" id="tabs"></div><div id="menu"></div></section>
+
+<section id="events"><div class="eyebrow">Celebrate with us</div><h2>Events booking</h2><div class="cal" id="ecal"></div>
+<div id="etime" style="display:none"><div class="tp"><div class="col" id="h"></div><div class="col" id="m"></div><div class="col" id="ap"></div></div>
+<input id="ename" placeholder="Your name"><button class="btn" style="width:100%;margin-top:10px" onclick="evGo()">Continue on WhatsApp</button></div></section>
+
+<section id="pitch"><div class="eyebrow">Chill &amp; play</div><h2>Pitch booking</h2><div class="cal" id="pcal"></div>
+<div id="pslots" class="slots"></div><input id="pname" placeholder="Team / your name" style="display:none"><button class="btn" id="pgo" style="display:none;width:100%;margin-top:10px" onclick="pGo()">Continue on WhatsApp</button>
+<p style="color:var(--mut);font-size:12px">Three-hour games with a one-hour break between, so the pitch clears before the next team. Slots lock once payment is confirmed.</p></section>
+
+<section id="gallery" style="max-width:none;padding:84px 0 40px"><div style="padding:0 22px"><div class="eyebrow">Moments</div><h2>Gallery</h2></div><div id="gal"></div></section>
+
+<section id="contact" class="ct"><div class="eyebrow">Find us</div><h2>Contact us</h2>
+<a href="https://wa.me/2348011112222"><small>WhatsApp</small>08011112222</a><a href="mailto:hmssipngrill@gmail.com"><small>Email</small>hmssipngrill@gmail.com</a><a><small>Address</small>61, Sunmola Bako, Irawo, Ikorodu Road, Lagos</a>
+<p style="color:var(--mut);font-size:12px;margin-top:40px">© HMS Sip &amp; Grill. Preview: gallery uses placeholder tiles until real photos are added.</p></section>
+
+<button id="cartbar" onclick="openCart()"><span id="cc"></span><span id="ct"></span></button>
+<div id="sheet" onclick="if(event.target===sheet)sheet.style.display='none'"><div id="sb"></div></div>
+<div id="lb"><button onclick="lb.style.display='none'">✕</button><div class="st" id="lbs"></div></div>
+
+<script>
+const $=id=>document.getElementById(id),N=n=>'₦'+n.toLocaleString(),T=(m)=>{toast.textContent=m;toast.style.display='block';setTimeout(()=>toast.style.display='none',2800)};
+const S=[["Hennessy VSOP",120000,6000],["Hennessy VS",75000,5000],["Martell VS",80000,5000],["Rémy Martin VSOP",120000,6000],["Johnnie Walker Black",55000,4000],["Johnnie Walker Red",28000,2500],["Chivas Regal 12",55000,4000],["Glenfiddich 12",95000,6000],["Jameson",45000,3500],["Jack Daniel’s",48000,3500],["Ciroc Vodka",60000,4500],["Absolut Vodka",30000,2500],["Smirnoff Vodka",15000,2000],["Baileys",35000,3000],["Bacardi Rum",25000,2500]];
+const B=[["Star",1500],["Gulder",1600],["Heineken",2000],["Trophy",1400],["Hero",1500],["Goldberg",1500],["Legend Extra Stout",1800],["Budweiser",2000],["Guinness Foreign Extra",2000],["Desperados",2500]];
+const D=[["Coca-Cola",800],["Fanta",800],["Sprite",800],["Pepsi",800],["Maltina",1000],["Bottled water",500]];
+const F=[["Shawarma","Chicken or beef, creamy sauce",4500],["Grilled fish","Whole catfish, pepper sauce",9000],["Asun","Peppered smoked goat",6500],["Suya","Spiced beef, onions, yaji",4000],["Peppered snail","Fiery and tender",7000],["Nkwobi","Cow foot in palm-oil sauce",7500],["Turkey wings","Grilled, spiced",6000],["Goat meat pepper soup","Hot and aromatic",5500],["Fried yam and sauce","Golden, with pepper sauce",3500]];
+const cats={Spirits:S.map(([n,b,s])=>({n,o:[["Shot",s],["Bottle",b]],d:'bar'})),Beer:B.map(([n,p])=>({n,o:[["",p]],d:'bar'})),"Soft drinks":D.map(([n,p])=>({n,o:[["",p]],d:'bar'})),Food:F.map(([n,s,p])=>({n,s,o:[["",p]],d:'kitchen'}))};
+let cart={},cur="Spirits";
+function tabs(){$('tabs').innerHTML=Object.keys(cats).map(k=>`<button class="tab ${k==cur?'a':''}" onclick="cur='${k}';tabs()">${k}</button>`).join('');
+$('menu').innerHTML=cats[cur].map((it,i)=>`<div class="item"><div><b>${it.n}</b><small>${it.s||(it.d=='bar'&&cur=='Spirits'?'Full bottle or by the shot':cur=='Beer'?'Chilled bottle':'')}</small></div><div>${it.o.map((o,j)=>{const k=it.n+(o[0]?' ('+o[0]+')':''),q=cart[k]?cart[k].q:0;return q?`<span class="q" style="margin-left:6px">${o[0]?o[0]+' ':''}<button onclick="mc(${i},${j},-1)">−</button>${q}<button onclick="mc(${i},${j},1)">+</button></span>`:`<button class="add" onclick="add(${i},${j})">${o[0]||'Add'} ${N(o[1])}</button>`}).join('')}</div></div>`).join('')}
+function add(i,j){const it=cats[cur][i],o=it.o[j],k=it.n+(o[0]?' ('+o[0]+')':'');cart[k]=cart[k]||{p:o[1],q:0,d:it.d};cart[k].q++;upd();tabs()}
+function mc(i,j,d){const it=cats[cur][i],o=it.o[j],k=it.n+(o[0]?' ('+o[0]+')':'');cart[k].q+=d;if(cart[k].q<1)delete cart[k];upd();tabs()}
+function upd(){const ks=Object.keys(cart).filter(k=>cart[k].q>0),q=ks.reduce((a,k)=>a+cart[k].q,0),t=ks.reduce((a,k)=>a+cart[k].q*cart[k].p,0);
+cartbar.style.display=q?'flex':'none';cc.textContent=q+' item'+(q>1?'s':'')+' · View cart';ct.textContent=N(t);return[ks,t]}
+function chg(k,d){cart[k].q+=d;if(cart[k].q<1)delete cart[k];const[ks]=upd();tabs();ks.length?openCart():sheet.style.display='none'}
+function openCart(){const[ks,t]=upd();sb.innerHTML=`<h3 style="font-size:28px">Your order</h3>`+ks.map(k=>`<div class="item"><div><b>${k}</b><small>${N(cart[k].p)}</small></div><span class="q"><button onclick="chg('${k.replace(/'/g,"\\'")}',-1)">−</button>${cart[k].q}<button onclick="chg('${k.replace(/'/g,"\\'")}',1)">+</button></span></div>`).join('')+`<p style="display:flex;justify-content:space-between;font-size:18px"><span>Total</span><b>${N(t)}</b></p><input id="tbl" placeholder="Table number"><button class="btn" style="width:100%;margin-top:8px" onclick="place()">Place order</button>`;sheet.style.display='flex'}
+function place(){if(!tbl.value.trim()){T('Please enter your table number');return}const ks=Object.keys(cart),b=ks.filter(k=>cart[k].d=='bar').length,f=ks.length-b;['bar','kitchen'].forEach(w=>{const k=ks.filter(x=>cart[x].d==w);if(k.length)sput('orders',{t:'Table '+tbl.value.trim(),who:w,items:k.map(x=>x+' ×'+cart[x].q),tot:k.reduce((a,x)=>a+cart[x].p*cart[x].q,0),s:'New'})});cart={};upd();tabs();sheet.style.display='none';T(`Order sent for table ${tbl.value} — ${b?'barman':''}${b&&f?' & ':''}${f?'chef':''} notified`)}
+tabs();
+
+/* calendar */
+const MN=["January","February","March","April","May","June","July","August","September","October","November","December"],t0=new Date();t0.setHours(0,0,0,0);
+function Cal(el,pick){let v=new Date(t0.getFullYear(),t0.getMonth(),1),sel=null;function r(){const first=v.getDay(),days=new Date(v.getFullYear(),v.getMonth()+1,0).getDate();
+el.innerHTML=`<div class="ch"><button aria-label="Previous month">‹</button><h3 style="font-size:24px">${MN[v.getMonth()]} ${v.getFullYear()}</h3><button aria-label="Next month">›</button></div><div class="g">${"SMTWTFS".split("").map(x=>`<i>${x}</i>`).join('')}${'<span></span>'.repeat(first)}${Array.from({length:days},(_,i)=>{const d=new Date(v.getFullYear(),v.getMonth(),i+1);return`<button class="d ${sel&&+sel==+d?'s':''}" data-d="${i+1}" ${d<t0?'disabled':''}>${i+1}</button>`}).join('')}</div>`;
+const [a,b]=el.querySelectorAll('.ch button');a.onclick=()=>{v.setMonth(v.getMonth()-1);r()};b.onclick=()=>{v.setMonth(v.getMonth()+1);r()};
+el.querySelectorAll('.d').forEach(x=>x.onclick=()=>{sel=new Date(v.getFullYear(),v.getMonth(),+x.dataset.d);r();pick(sel)})}r()}
+const fd=d=>d.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+const wa=m=>window.open('https://wa.me/2348011112222?text='+encodeURIComponent(m),'_blank');
+/* time picker */
+const pad=n=>String(n).padStart(2,'0');
+[[h,Array.from({length:12},(_,i)=>i+1)],[m,Array.from({length:12},(_,i)=>pad(i*5))],[ap,["AM","PM"]]].forEach(([c,a])=>c.innerHTML=a.map(x=>`<div>${x}</div>`).join(''));
+const pv=c=>c.children[Math.min(c.children.length-1,Math.round(c.scrollTop/40))].textContent;
+let ed=null;Cal(ecal,d=>{ed=d;etime.style.display='block';etime.scrollIntoView({behavior:'smooth',block:'center'})});
+function evGo(){const key=ed.toDateString()+'|'+pv(h)+':'+pv(m)+' '+pv(ap);if(BK.some(b=>b.k=='Event'&&b.s=='Paid'&&b.key==key)){T('Sorry, that date and time is already taken');return}sput('bookings',{k:'Event',n:ename.value||'Guest',w:fd(ed)+' · '+pv(h)+':'+pv(m)+' '+pv(ap),key,s:'Awaiting payment'});wa(`Hello HMS Sip & Grill, I’d like to book an event on ${fd(ed)} at ${pv(h)}:${pv(m)} ${pv(ap)}. Name: ${ename.value||'—'}. Please share payment details.`)}
+/* pitch */
+const SL=[["8:00 AM","11:00 AM"],["12:00 PM","3:00 PM"],["4:00 PM","7:00 PM"]];let pd=null,ps=null;
+const booked=(d,i)=>BK.some(b=>b.k=='Pitch'&&b.s=='Paid'&&b.key==d.toDateString()+'|'+i);
+Cal(pcal,d=>{pd=d;ps=null;pname.style.display=pgo.style.display='none';pslots.innerHTML=SL.map((s,i)=>`<button class="slot" ${booked(d,i)?'disabled':''} data-i="${i}"><span>${s[0]} – ${s[1]}</span><span>${booked(d,i)?'Booked':'Available'}</span></button>`).join('');
+pslots.querySelectorAll('.slot').forEach(b=>b.onclick=()=>{ps=+b.dataset.i;pslots.querySelectorAll('.slot').forEach(x=>x.classList.remove('s'));b.classList.add('s');pname.style.display=pgo.style.display='block'})});
+function pGo(){sput('bookings',{k:'Pitch',n:pname.value||'Team',w:fd(pd)+' · '+SL[ps][0]+' – '+SL[ps][1],key:pd.toDateString()+'|'+ps,s:'Awaiting payment'});wa(`Hello HMS Sip & Grill, I’d like to book the pitch on ${fd(pd)}, ${SL[ps][0]} – ${SL[ps][1]}. Name: ${pname.value||'—'}. Please share payment details.`)}
+/* gallery */
+const hs=[350,10,28,190,300,45,160,330,215,270,5,120,200,340,60,25,285,170,310,90];
+gal.innerHTML=hs.map((x,i)=>`<div onclick="zoom(${i})" style="background:linear-gradient(${140+i*17}deg,hsl(${x} 70% 22%),hsl(${x+40} 60% 8%));grid-row:span ${i%5==0?2:1};grid-column:span ${i%7==0?2:1}">Moment ${i+1}</div>`).join('');
+lbs.innerHTML=hs.map((x,i)=>`<div style="background:linear-gradient(${140+i*17}deg,hsl(${x} 70% 22%),hsl(${x+40} 60% 6%))">Moment ${i+1}</div>`).join('');
+function zoom(i){lb.style.display='block';lbs.scrollLeft=i*lbs.clientWidth}
+/* live data via server */
+let BK=[];
+async function loadBooked(){try{const r=await fetch('/api/booked');BK=(await r.json()).map(x=>({k:x.k,s:'Paid',key:x.key}))}catch(e){}}
+loadBooked();setInterval(loadBooked,15000);
+async function sput(c,o){try{const r=await fetch('/api/'+(c=='orders'?'order':'booking'),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(o)});if(!r.ok)throw 0}catch(e){T('Could not send. Please check your connection and try again.')}}
+/* club scene */
+(()=>{const r=i=>{const x=Math.sin(i*127.1)*43758.5;return x-Math.floor(x)};let h='<defs><linearGradient id="wl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#200a0d"/><stop offset="1" stop-color="#060607"/></linearGradient><linearGradient id="cn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a2a22"/><stop offset="1" stop-color="#0b0909"/></linearGradient><radialGradient id="gw"><stop offset="0" stop-color="#ffb05a" stop-opacity=".55"/><stop offset="1" stop-color="#ffb05a" stop-opacity="0"/></radialGradient></defs><rect width="400" height="800" fill="url(#wl)"/><ellipse cx="200" cy="330" rx="260" ry="230" fill="url(#gw)"/><rect x="40" y="60" width="320" height="4" rx="2" fill="#e11d2e"/><rect x="40" y="72" width="320" height="2" rx="1" fill="#e11d2e" opacity=".6"/>';
+[150,260,370,480].forEach((y,k)=>{for(let x=8;x<392;x+=21){const i=k*40+x,bh=36+r(i)*34,c=[28,8,350,120,40,200][Math.floor(r(i+3)*6)];h+=`<rect x="${x}" y="${y-bh}" width="13" height="${bh}" rx="4" fill="hsl(${c} 65% ${28+r(i+7)*22}%)" opacity=".9"/><rect x="${x+4}" y="${y-bh-12}" width="5" height="14" fill="hsl(${c} 55% 30%)"/><rect x="${x+2}" y="${y-bh+6}" width="2.5" height="${bh*.6}" fill="#fff" opacity=".25"/>`}h+=`<rect x="0" y="${y}" width="400" height="5" fill="#ffcf8a" opacity=".65"/>`});
+h+='<rect y="560" width="400" height="240" fill="url(#cn)"/><rect y="556" width="400" height="6" fill="#ffd9a0" opacity=".7"/>';
+for(let i=0;i<7;i++){const x=30+i*55;h+=`<path d="M${x} 520h22l-4 36h-14z" fill="#fff" opacity=".18"/>`}
+for(let i=0;i<22;i++){const c=['#e11d2e','#ff9a3c','#2b7bff','#ffd36a','#b13cff'][i%5];h+=`<circle cx="${r(i)*400}" cy="${r(i+50)*800}" r="${8+r(i+9)*20}" fill="${c}" opacity=".35"/>`}
+$('scene').innerHTML=h})();
+</script></body></html>

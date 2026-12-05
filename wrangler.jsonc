@@ -1,0 +1,10 @@
+{
+  "name": "hms-sip-grill",
+  "main": "src/index.js",
+  "compatibility_date": "2026-09-01",
+  "durable_objects": { "bindings": [{ "name": "HUB", "class_name": "Hub" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Hub"] }],
+  "rules": [{ "type": "Text", "globs": ["**/*.html"], "fallthrough": true }],
+  "vars": { "STAFF_PATH": "desk-117c62db64dd8e4359" },
+  "observability": { "enabled": true }
+}

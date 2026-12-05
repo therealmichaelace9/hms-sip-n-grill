@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Staff Desk</title><meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--card:#141416;--red:#e11d2e;--iv:#f3ede4;--mut:#9a948b;--gold:#c9a96a;--ln:#26262a;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}body{margin:0;background:#0a0a0b;color:var(--iv);font:300 15px/1.5 Inter,system-ui,sans-serif}
+h1{font:500 30px 'Cormorant Garamond',Georgia,serif;margin:0}button{font:inherit;color:inherit;cursor:pointer}
+.w{max-width:720px;margin:auto;padding:20px}.btn{background:var(--red);border:0;padding:12px 22px;border-radius:30px;font-size:12px;letter-spacing:.1em;text-transform:uppercase;font-weight:500}.btn.ok{background:#3ecf8e;color:#06140d}
+input{background:#0a0a0b;border:1px solid var(--ln);color:var(--iv);border-radius:12px;padding:14px;font:inherit;width:100%;margin:5px 0}
+.tabs{display:flex;gap:6px;margin:14px 0;overflow-x:auto}.tab{background:none;border:1px solid var(--ln);border-radius:30px;padding:9px 16px;color:var(--mut);white-space:nowrap}.tab.a{border-color:var(--red);color:var(--iv);background:#e11d2e22}
+.card{background:var(--card);border:1px solid var(--ln);border-radius:18px;padding:16px;margin-bottom:12px}.card.n{border-color:var(--red)}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px}.tag{font-size:10px;letter-spacing:.18em;text-transform:uppercase;padding:4px 10px;border-radius:20px;border:1px solid var(--gold);color:var(--gold)}.tag.d{border-color:#3ecf8e;color:#3ecf8e}
+.m{color:var(--mut);font-size:13px}ul{margin:10px 0;padding-left:18px}
+</style></head><body><div class="w">
+<div id="lg" style="min-height:85svh;display:flex;flex-direction:column;justify-content:center;gap:8px;text-align:center"><h1 style="font-size:38px">Staff Desk</h1><div class="m">HMS Sip &amp; Grill</div>
+<input id="u" placeholder="Username (barman, chef or manager)" autocapitalize="none" autocomplete="username"><input id="p" type="password" placeholder="Password" autocomplete="current-password">
+<button class="btn" onclick="login()">Sign in</button><div id="er" class="m" style="color:var(--red)"></div></div>
+<div id="ap" style="display:none"><div class="row"><h1>Staff Desk</h1><button class="tab" onclick="logout()">Sign out</button></div>
+<div class="m" id="who"></div><div class="tabs" id="tb"></div><div id="vw"></div></div></div>
+<script>
+const $=id=>document.getElementById(id),esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let me=null,tab='orders',O=[],B=[],seen=null,ac=null;
+async function api(p,o){const r=await fetch('/api/staff/'+p,o);if(r.status==401&&me){location.reload()}return r}
+async function login(){const r=await fetch('/api/staff/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({user:$('u').value,pass:$('p').value})});
+ if(!r.ok){$('er').textContent=(await r.json()).error;return}me=await r.json();start()}
+async function logout(){await api('logout',{method:'POST'});location.reload()}
+function start(){$('lg').style.display='none';$('ap').style.display='block';$('who').textContent=me.role=='bar'?'Barman · drink orders':me.role=='kitchen'?'Chef · food orders':'Manager · everything';
+ ac=new (window.AudioContext||window.webkitAudioContext)();poll();setInterval(poll,4000)}
+function beep(){try{ac.resume();const o=ac.createOscillator(),g=ac.createGain();o.connect(g);g.connect(ac.destination);o.frequency.value=880;g.gain.setValueAtTime(.25,ac.currentTime);g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+.6);o.start();o.stop(ac.currentTime+.6);navigator.vibrate&&navigator.vibrate(300)}catch(e){}}
+async function poll(){try{const r=await api('orders');if(r.ok){O=await r.json();const ids=O.map(x=>x.id);if(seen&&ids.some(i=>!seen.has(i)))beep();seen=new Set(ids)}
+ if(me.role=='all'){const r2=await api('bookings');if(r2.ok)B=await r2.json()}draw()}catch(e){}}
+async function adv(id){await api('orders/'+id,{method:'POST'});poll()}
+async function paid(id){const r=await api('bookings/'+id+'/paid',{method:'POST'});if(!r.ok)alert((await r.json()).error);poll()}
+const N=n=>'₦'+(+n||0).toLocaleString(),tm=t=>new Date(t).toLocaleTimeString('en-GB',{hour:'numeric',minute:'2-digit'});
+function draw(){const tabs=[['orders','Orders',O.filter(o=>o.s!='Delivered').length]];if(me.role=='all')['Event','Pitch'].forEach(k=>tabs.push([k,k+'s',B.filter(b=>b.k==k&&b.s!='Paid').length]));
+ $('tb').innerHTML=tabs.map(([k,l,c])=>`<button class="tab ${k==tab?'a':''}" onclick="tab='${k}';draw()">${l}${c?' · '+c:''}</button>`).join('');
+ if(tab=='orders'){const L=O.slice().sort((a,b)=>(a.s=='Delivered')-(b.s=='Delivered')||b.at-a.at);$('vw').innerHTML=L.length?L.map(o=>`<div class="card ${o.s=='New'?'n':''}"><div class="row"><b style="font-weight:500;font-size:18px">${esc(o.t)}</b><span class="tag">${o.who=='bar'?'Drinks':'Food'}</span></div><ul>${o.items.map(i=>`<li>${esc(i)}</li>`).join('')}</ul><div class="row"><span class="m">${tm(o.at)} · ${N(o.tot)}</span>${o.s=='Delivered'?'<span class="tag d">Delivered</span>':`<button class="btn ${o.s=='Preparing'?'ok':''}" onclick="adv('${esc(o.id)}')">${o.s=='New'?'Start preparing':'Mark delivered'}</button>`}</div></div>`).join(''):'<p class="m">No orders yet. New orders appear here with a sound.</p>'}
+ else{const L=B.filter(b=>b.k==tab).sort((a,b)=>b.at-a.at);$('vw').innerHTML=L.length?L.map(b=>`<div class="card"><div class="row"><b style="font-weight:500;font-size:18px">${esc(b.n)}</b><span class="tag ${b.s=='Paid'?'d':''}">${esc(b.s)}</span></div><div class="m" style="margin:6px 0 12px">${esc(b.w)}</div>${b.s=='Paid'?'<span class="m">Confirmed. This slot is closed to customers.</span>':`<button class="btn ok" onclick="paid('${esc(b.id)}')">Payment received · close slot</button>`}</div>`).join(''):'<p class="m">No requests yet.</p>'}}
+fetch('/api/staff/me').then(r=>r.ok?r.json():null).then(j=>{if(j){me=j;start()}});
+</script></body></html>
